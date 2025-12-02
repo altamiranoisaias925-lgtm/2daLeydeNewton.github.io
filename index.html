@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔬 Laboratorio Newton - Segunda Ley</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .experiment-card {
+            transition: all 0.3s ease;
+        }
+        .experiment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .object {
+            transition: all 2s ease-in-out;
+        }
+        .force-arrow {
+            transition: all 0.5s ease;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-full">
+  <div class="container mx-auto px-4 py-8"><!-- Header -->
+   <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-indigo-800 mb-4">🔬 Laboratorio: Segunda Ley de Newton</h1>
+    <p class="text-lg text-gray-700 max-w-3xl mx-auto">Explora la relación entre fuerza, masa y aceleración a través de experimentos interactivos</p>
+    <div class="bg-white rounded-lg p-4 mt-4 shadow-md max-w-2xl mx-auto">
+     <h2 class="text-xl font-semibold text-indigo-700 mb-2">F = m × a</h2>
+     <p class="text-gray-600">La fuerza es igual a la masa multiplicada por la aceleración</p>
+    </div>
+   </div><!-- Navigation -->
+   <div class="flex flex-wrap justify-center gap-2 mb-8"><button onclick="scrollToSection('exp1')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"> Exp. 1: Misma Masa </button> <button onclick="scrollToSection('exp2')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors"> Exp. 2: Misma Fuerza </button> <button onclick="scrollToSection('exp3')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors"> Calculadora </button> <button onclick="scrollToSection('exp4')" class="nav-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors"> Gráficas </button> <button onclick="scrollToSection('exp5')" class="nav-btn bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors"> Comparación </button>
+   </div><!-- Experimento 1: Misma masa, diferente fuerza -->
+   <div id="exp1" class="experiment-section">
+    <div class="experiment-card bg-white rounded-xl shadow-lg p-6 mb-6">
+     <h2 class="text-2xl font-bold text-blue-700 mb-4">🎯 Experimento 1: Misma Masa, Diferente Fuerza</h2>
+     <p class="text-gray-600 mb-6">Observa cómo cambia la aceleración cuando aplicamos diferentes fuerzas a objetos de la misma masa</p>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Masa (kg):</label> <input type="number" id="mass1" value="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Fuerza 1 (N):</label> <input type="number" id="force1_1" value="10" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Fuerza 2 (N):</label> <input type="number" id="force1_2" value="20" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+       </div><button onclick="runExperiment1()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md transition-colors"> 🚀 Ejecutar Experimento </button>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-4">
+       <h3 class="font-semibold text-gray-700 mb-3">Simulación Visual:</h3>
+       <div class="relative h-40 bg-white rounded border-2 border-gray-200 overflow-hidden">
+        <div id="track1" class="absolute top-4 left-4 right-4 h-8 bg-gray-300 rounded"></div>
+        <div id="object1_1" class="object absolute top-2 left-4 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+         5kg
+        </div>
+        <div id="track2" class="absolute top-20 left-4 right-4 h-8 bg-gray-300 rounded"></div>
+        <div id="object1_2" class="object absolute top-18 left-4 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+         5kg
+        </div>
+        <div id="arrow1_1" class="force-arrow absolute top-6 left-20 text-blue-600 font-bold">
+         →
+        </div>
+        <div id="arrow1_2" class="force-arrow absolute top-22 left-20 text-green-600 font-bold">
+         →
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="results1" class="mt-6 p-4 bg-blue-50 rounded-lg hidden">
+      <h3 class="font-semibold text-blue-800 mb-2">Resultados:</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+       <div>
+        <p><strong>Objeto 1:</strong></p>
+        <p>Masa: <span id="mass1_display"></span> kg</p>
+        <p>Fuerza: <span id="force1_1_display"></span> N</p>
+        <p>Aceleración: <span id="acc1_1"></span> m/s²</p>
+       </div>
+       <div>
+        <p><strong>Objeto 2:</strong></p>
+        <p>Masa: <span id="mass1_display2"></span> kg</p>
+        <p>Fuerza: <span id="force1_2_display"></span> N</p>
+        <p>Aceleración: <span id="acc1_2"></span> m/s²</p>
+       </div>
+      </div>
+      <div class="mt-3 p-3 bg-white rounded border-l-4 border-blue-500">
+       <p class="text-sm"><strong>Conclusión:</strong> <span id="conclusion1"></span></p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Experimento 2: Diferente masa, misma fuerza -->
+   <div id="exp2" class="experiment-section">
+    <div class="experiment-card bg-white rounded-xl shadow-lg p-6 mb-6">
+     <h2 class="text-2xl font-bold text-green-700 mb-4">⚖️ Experimento 2: Diferente Masa, Misma Fuerza</h2>
+     <p class="text-gray-600 mb-6">Observa cómo cambia la aceleración cuando aplicamos la misma fuerza a objetos de diferente masa</p>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Fuerza (N):</label> <input type="number" id="force2" value="20" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Masa 1 (kg):</label> <input type="number" id="mass2_1" value="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Masa 2 (kg):</label> <input type="number" id="mass2_2" value="10" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+       </div><button onclick="runExperiment2()" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md transition-colors"> 🚀 Ejecutar Experimento </button>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-4">
+       <h3 class="font-semibold text-gray-700 mb-3">Simulación Visual:</h3>
+       <div class="relative h-40 bg-white rounded border-2 border-gray-200 overflow-hidden">
+        <div class="absolute top-4 left-4 right-4 h-8 bg-gray-300 rounded"></div>
+        <div id="object2_1" class="object absolute top-2 left-4 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+         5kg
+        </div>
+        <div class="absolute top-20 left-4 right-4 h-8 bg-gray-300 rounded"></div>
+        <div id="object2_2" class="object absolute top-18 left-4 w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+         10kg
+        </div>
+        <div id="arrow2_1" class="force-arrow absolute top-6 left-20 text-blue-600 font-bold">
+         →
+        </div>
+        <div id="arrow2_2" class="force-arrow absolute top-24 left-24 text-red-600 font-bold">
+         →
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="results2" class="mt-6 p-4 bg-green-50 rounded-lg hidden">
+      <h3 class="font-semibold text-green-800 mb-2">Resultados:</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+       <div>
+        <p><strong>Objeto 1:</strong></p>
+        <p>Masa: <span id="mass2_1_display"></span> kg</p>
+        <p>Fuerza: <span id="force2_display1"></span> N</p>
+        <p>Aceleración: <span id="acc2_1"></span> m/s²</p>
+       </div>
+       <div>
+        <p><strong>Objeto 2:</strong></p>
+        <p>Masa: <span id="mass2_2_display"></span> kg</p>
+        <p>Fuerza: <span id="force2_display2"></span> N</p>
+        <p>Aceleración: <span id="acc2_2"></span> m/s²</p>
+       </div>
+      </div>
+      <div class="mt-3 p-3 bg-white rounded border-l-4 border-green-500">
+       <p class="text-sm"><strong>Conclusión:</strong> <span id="conclusion2"></span></p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Experimento 3: Calculadora -->
+   <div id="exp3" class="experiment-section">
+    <div class="experiment-card bg-white rounded-xl shadow-lg p-6 mb-6">
+     <h2 class="text-2xl font-bold text-purple-700 mb-4">🧮 Calculadora: Fuerza, Masa y Aceleración</h2>
+     <p class="text-gray-600 mb-6">Calcula cualquier variable conociendo las otras dos usando F = m × a</p><!-- Calculadora Inteligente -->
+     <div class="bg-purple-50 rounded-lg p-6 mb-6">
+      <h3 class="font-semibold text-purple-700 mb-4">🤖 Calculadora Inteligente</h3>
+      <p class="text-sm text-gray-600 mb-4">Ingresa cualquier dos valores y la calculadora determinará automáticamente qué calcular</p>
+      <div class="grid md:grid-cols-3 gap-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Fuerza (N):</label> <input type="number" id="smart_force" placeholder="Dejar vacío para calcular" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Masa (kg):</label> <input type="number" id="smart_mass" placeholder="Dejar vacío para calcular" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Aceleración (m/s²):</label> <input type="number" id="smart_acceleration" placeholder="Dejar vacío para calcular" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+      </div>
+      <div class="mt-4 flex gap-2"><button onclick="smartCalculate()" class="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-md transition-colors"> 🧠 Calcular Automáticamente </button> <button onclick="useExperimentData()" class="bg-indigo-500 hover:bg-indigo-600 text-white py-2 px-4 rounded-md transition-colors"> 📊 Usar Datos de Experimentos </button> <button onclick="clearCalculator()" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-md transition-colors"> 🗑️ Limpiar </button>
+      </div>
+      <div id="smart_result" class="mt-4 p-3 bg-white rounded border-l-4 border-purple-500 hidden">
+       <div id="smart_calculation"></div>
+       <div id="smart_explanation" class="text-sm text-gray-600 mt-2"></div>
+      </div>
+     </div><!-- Calculadoras Individuales -->
+     <div class="grid md:grid-cols-3 gap-6"><!-- Calcular Fuerza -->
+      <div class="bg-purple-50 rounded-lg p-4">
+       <h3 class="font-semibold text-purple-700 mb-3">Calcular Fuerza (F)</h3>
+       <div class="space-y-3">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Masa (kg):</label> <input type="number" id="calc_mass_f" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Aceleración (m/s²):</label> <input type="number" id="calc_acc_f" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div><button onclick="calculateForce()" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-md transition-colors"> Calcular F </button>
+        <div id="result_force" class="text-center font-semibold text-purple-700"></div>
+       </div>
+      </div><!-- Calcular Masa -->
+      <div class="bg-blue-50 rounded-lg p-4">
+       <h3 class="font-semibold text-blue-700 mb-3">Calcular Masa (m)</h3>
+       <div class="space-y-3">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Fuerza (N):</label> <input type="number" id="calc_force_m" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Aceleración (m/s²):</label> <input type="number" id="calc_acc_m" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div><button onclick="calculateMass()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md transition-colors"> Calcular m </button>
+        <div id="result_mass" class="text-center font-semibold text-blue-700"></div>
+       </div>
+      </div><!-- Calcular Aceleración -->
+      <div class="bg-green-50 rounded-lg p-4">
+       <h3 class="font-semibold text-green-700 mb-3">Calcular Aceleración (a)</h3>
+       <div class="space-y-3">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Fuerza (N):</label> <input type="number" id="calc_force_a" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Masa (kg):</label> <input type="number" id="calc_mass_a" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+        </div><button onclick="calculateAcceleration()" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md transition-colors"> Calcular a </button>
+        <div id="result_acceleration" class="text-center font-semibold text-green-700"></div>
+       </div>
+      </div>
+     </div><!-- Historial de cálculos -->
+     <div class="mt-6 bg-gray-50 rounded-lg p-4">
+      <h3 class="font-semibold text-gray-700 mb-3">Historial de Cálculos:</h3>
+      <div id="calculation_history" class="space-y-2 max-h-40 overflow-y-auto">
+       <p class="text-gray-500 text-sm">Los cálculos aparecerán aquí...</p>
+      </div><button onclick="clearHistory()" class="mt-3 bg-gray-500 hover:bg-gray-600 text-white py-1 px-3 rounded text-sm transition-colors"> Limpiar Historial </button>
+     </div>
+    </div>
+   </div><!-- Experimento 4: Gráficas -->
+   <div id="exp4" class="experiment-section">
+    <div class="experiment-card bg-white rounded-xl shadow-lg p-6 mb-6">
+     <h2 class="text-2xl font-bold text-orange-700 mb-4">📊 Gráficas de la Segunda Ley de Newton</h2>
+     <p class="text-gray-600 mb-6">Visualiza las relaciones entre fuerza, masa y aceleración</p>
+     <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="bg-orange-50 rounded-lg p-4">
+       <h3 class="font-semibold text-orange-700 mb-3">Configurar Datos:</h3>
+       <div class="space-y-3">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Gráfica:</label> <select id="graph_type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"> <option value="force_acc">Fuerza vs Aceleración (masa constante)</option> <option value="mass_acc">Masa vs Aceleración (fuerza constante)</option> </select>
+        </div>
+        <div id="constant_mass_div"><label class="block text-sm font-medium text-gray-700 mb-1">Masa Constante (kg):</label> <input type="number" id="constant_mass" value="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+        </div>
+        <div id="constant_force_div" class="hidden"><label class="block text-sm font-medium text-gray-700 mb-1">Fuerza Constante (N):</label> <input type="number" id="constant_force" value="20" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+        </div><button onclick="generateGraph()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-md transition-colors"> 📈 Generar Gráfica </button>
+       </div>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-4">
+       <h3 class="font-semibold text-gray-700 mb-3">Información:</h3>
+       <div class="text-sm space-y-2">
+        <p><strong>Fuerza vs Aceleración:</strong> Muestra una relación lineal directa cuando la masa es constante.</p>
+        <p><strong>Masa vs Aceleración:</strong> Muestra una relación inversa cuando la fuerza es constante.</p>
+        <p class="text-orange-600"><strong>Nota:</strong> Todas las gráficas confirman F = m × a</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg border-2 border-gray-200 p-4">
+      <canvas id="newtonChart" width="400" height="200"></canvas>
+     </div>
+    </div>
+   </div><!-- Experimento 5: Tabla de Comparación -->
+   <div id="exp5" class="experiment-section">
+    <div class="experiment-card bg-white rounded-xl shadow-lg p-6 mb-6">
+     <h2 class="text-2xl font-bold text-red-700 mb-4">📋 Tabla de Comparación de Experimentos</h2>
+     <p class="text-gray-600 mb-6">Compara los resultados de todos los experimentos realizados</p>
+     <div class="overflow-x-auto">
+      <table class="w-full border-collapse border border-gray-300 rounded-lg overflow-hidden">
+       <thead class="bg-red-50">
+        <tr>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">Experimento</th>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">Objeto</th>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">Masa (kg)</th>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">Fuerza (N)</th>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">Aceleración (m/s²)</th>
+         <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-red-700">F = m × a</th>
+        </tr>
+       </thead>
+       <tbody id="comparison_table">
+        <tr>
+         <td colspan="6" class="border border-gray-300 px-4 py-8 text-center text-gray-500">Ejecuta los experimentos para ver los datos de comparación aquí</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <div class="bg-blue-50 rounded-lg p-4">
+       <h3 class="font-semibold text-blue-700 mb-2">🎯 Experimento 1</h3>
+       <p class="text-sm text-gray-600">Misma masa, diferente fuerza</p>
+       <p class="text-xs text-blue-600 mt-1">Demuestra que F ∝ a (cuando m es constante)</p>
+      </div>
+      <div class="bg-green-50 rounded-lg p-4">
+       <h3 class="font-semibold text-green-700 mb-2">⚖️ Experimento 2</h3>
+       <p class="text-sm text-gray-600">Misma fuerza, diferente masa</p>
+       <p class="text-xs text-green-600 mt-1">Demuestra que a ∝ 1/m (cuando F es constante)</p>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4">
+       <h3 class="font-semibold text-purple-700 mb-2">🧮 Calculadora</h3>
+       <p class="text-sm text-gray-600">Verificación matemática</p>
+       <p class="text-xs text-purple-600 mt-1">Confirma F = m × a en todos los casos</p>
+      </div>
+     </div>
+     <div class="mt-6 bg-red-50 rounded-lg p-4">
+      <h3 class="font-semibold text-red-700 mb-2">📝 Conclusiones Generales:</h3>
+      <ul class="text-sm text-gray-700 space-y-1 list-disc list-inside">
+       <li>La Segunda Ley de Newton (F = m × a) se cumple en todos los experimentos</li>
+       <li>Con masa constante: mayor fuerza produce mayor aceleración (relación directa)</li>
+       <li>Con fuerza constante: mayor masa produce menor aceleración (relación inversa)</li>
+       <li>La fuerza es directamente proporcional a la masa y la aceleración</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        let experimentData = [];
+        let calculationHistory = [];
+        let chart = null;
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function runExperiment1() {
+            const mass = parseFloat(document.getElementById('mass1').value);
+            const force1 = parseFloat(document.getElementById('force1_1').value);
+            const force2 = parseFloat(document.getElementById('force1_2').value);
+            
+            if (mass <= 0 || force1 <= 0 || force2 <= 0) {
+                alert('Por favor, ingresa valores positivos');
+                return;
+            }
+            
+            const acc1 = force1 / mass;
+            const acc2 = force2 / mass;
+            
+            // Update display
+            document.getElementById('mass1_display').textContent = mass;
+            document.getElementById('mass1_display2').textContent = mass;
+            document.getElementById('force1_1_display').textContent = force1;
+            document.getElementById('force1_2_display').textContent = force2;
+            document.getElementById('acc1_1').textContent = acc1.toFixed(2);
+            document.getElementById('acc1_2').textContent = acc2.toFixed(2);
+            
+            // Conclusion
+            const ratio = (acc2 / acc1).toFixed(2);
+            document.getElementById('conclusion1').textContent = 
+                `Al duplicar la fuerza (${force1}N → ${force2}N), la aceleración también cambia proporcionalmente (${acc1.toFixed(2)} → ${acc2.toFixed(2)} m/s²). Relación: ${ratio}:1`;
+            
+            // Show results
+            document.getElementById('results1').classList.remove('hidden');
+            
+            // Animate objects
+            animateObjects1(acc1, acc2);
+            
+            // Store data
+            experimentData.push({
+                experiment: 'Exp. 1 - Objeto 1',
+                object: 'Objeto 1',
+                mass: mass,
+                force: force1,
+                acceleration: acc1
+            });
+            experimentData.push({
+                experiment: 'Exp. 1 - Objeto 2',
+                object: 'Objeto 2',
+                mass: mass,
+                force: force2,
+                acceleration: acc2
+            });
+            
+            updateComparisonTable();
+        }
+
+        function runExperiment2() {
+            const force = parseFloat(document.getElementById('force2').value);
+            const mass1 = parseFloat(document.getElementById('mass2_1').value);
+            const mass2 = parseFloat(document.getElementById('mass2_2').value);
+            
+            if (force <= 0 || mass1 <= 0 || mass2 <= 0) {
+                alert('Por favor, ingresa valores positivos');
+                return;
+            }
+            
+            const acc1 = force / mass1;
+            const acc2 = force / mass2;
+            
+            // Update display
+            document.getElementById('mass2_1_display').textContent = mass1;
+            document.getElementById('mass2_2_display').textContent = mass2;
+            document.getElementById('force2_display1').textContent = force;
+            document.getElementById('force2_display2').textContent = force;
+            document.getElementById('acc2_1').textContent = acc1.toFixed(2);
+            document.getElementById('acc2_2').textContent = acc2.toFixed(2);
+            
+            // Update object sizes
+            document.getElementById('object2_1').textContent = mass1 + 'kg';
+            document.getElementById('object2_2').textContent = mass2 + 'kg';
+            document.getElementById('object2_2').style.width = (12 + mass2) + 'px';
+            document.getElementById('object2_2').style.height = (12 + mass2) + 'px';
+            
+            // Conclusion
+            document.getElementById('conclusion2').textContent = 
+                `Con la misma fuerza (${force}N), el objeto más liviano (${mass1}kg) acelera más (${acc1.toFixed(2)} m/s²) que el más pesado (${mass2}kg: ${acc2.toFixed(2)} m/s²). La aceleración es inversamente proporcional a la masa.`;
+            
+            // Show results
+            document.getElementById('results2').classList.remove('hidden');
+            
+            // Animate objects
+            animateObjects2(acc1, acc2);
+            
+            // Store data
+            experimentData.push({
+                experiment: 'Exp. 2 - Objeto 1',
+                object: 'Objeto 1',
+                mass: mass1,
+                force: force,
+                acceleration: acc1
+            });
+            experimentData.push({
+                experiment: 'Exp. 2 - Objeto 2',
+                object: 'Objeto 2',
+                mass: mass2,
+                force: force,
+                acceleration: acc2
+            });
+            
+            updateComparisonTable();
+        }
+
+        function animateObjects1(acc1, acc2) {
+            const obj1 = document.getElementById('object1_1');
+            const obj2 = document.getElementById('object1_2');
+            
+            // Reset positions
+            obj1.style.transform = 'translateX(0)';
+            obj2.style.transform = 'translateX(0)';
+            
+            setTimeout(() => {
+                const distance1 = Math.min(acc1 * 20, 200);
+                const distance2 = Math.min(acc2 * 20, 200);
+                
+                obj1.style.transform = `translateX(${distance1}px)`;
+                obj2.style.transform = `translateX(${distance2}px)`;
+            }, 100);
+        }
+
+        function animateObjects2(acc1, acc2) {
+            const obj1 = document.getElementById('object2_1');
+            const obj2 = document.getElementById('object2_2');
+            
+            // Reset positions
+            obj1.style.transform = 'translateX(0)';
+            obj2.style.transform = 'translateX(0)';
+            
+            setTimeout(() => {
+                const distance1 = Math.min(acc1 * 20, 200);
+                const distance2 = Math.min(acc2 * 20, 200);
+                
+                obj1.style.transform = `translateX(${distance1}px)`;
+                obj2.style.transform = `translateX(${distance2}px)`;
+            }, 100);
+        }
+
+        function calculateForce() {
+            const mass = parseFloat(document.getElementById('calc_mass_f').value);
+            const acc = parseFloat(document.getElementById('calc_acc_f').value);
+            
+            if (mass <= 0 || acc <= 0) {
+                alert('Por favor, ingresa valores positivos');
+                return;
+            }
+            
+            const force = mass * acc;
+            document.getElementById('result_force').textContent = `F = ${force.toFixed(2)} N`;
+            
+            addToHistory(`F = ${mass} kg × ${acc} m/s² = ${force.toFixed(2)} N`);
+        }
+
+        function calculateMass() {
+            const force = parseFloat(document.getElementById('calc_force_m').value);
+            const acc = parseFloat(document.getElementById('calc_acc_m').value);
+            
+            if (force <= 0 || acc <= 0) {
+                alert('Por favor, ingresa valores positivos');
+                return;
+            }
+            
+            const mass = force / acc;
+            document.getElementById('result_mass').textContent = `m = ${mass.toFixed(2)} kg`;
+            
+            addToHistory(`m = ${force} N ÷ ${acc} m/s² = ${mass.toFixed(2)} kg`);
+        }
+
+        function calculateAcceleration() {
+            const force = parseFloat(document.getElementById('calc_force_a').value);
+            const mass = parseFloat(document.getElementById('calc_mass_a').value);
+            
+            if (force <= 0 || mass <= 0) {
+                alert('Por favor, ingresa valores positivos');
+                return;
+            }
+            
+            const acc = force / mass;
+            document.getElementById('result_acceleration').textContent = `a = ${acc.toFixed(2)} m/s²`;
+            
+            addToHistory(`a = ${force} N ÷ ${mass} kg = ${acc.toFixed(2)} m/s²`);
+        }
+
+        function addToHistory(calculation) {
+            calculationHistory.push(calculation);
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyDiv = document.getElementById('calculation_history');
+            if (calculationHistory.length === 0) {
+                historyDiv.innerHTML = '<p class="text-gray-500 text-sm">Los cálculos aparecerán aquí...</p>';
+                return;
+            }
+            
+            historyDiv.innerHTML = calculationHistory.map((calc, index) => 
+                `<div class="bg-white rounded p-2 text-sm border-l-4 border-purple-400">
+                    <span class="text-gray-500">${index + 1}.</span> ${calc}
+                </div>`
+            ).join('');
+        }
+
+        function clearHistory() {
+            calculationHistory = [];
+            updateHistoryDisplay();
+        }
+
+        function smartCalculate() {
+            const force = document.getElementById('smart_force').value;
+            const mass = document.getElementById('smart_mass').value;
+            const acceleration = document.getElementById('smart_acceleration').value;
+            
+            const hasForce = force !== '' && !isNaN(force) && parseFloat(force) > 0;
+            const hasMass = mass !== '' && !isNaN(mass) && parseFloat(mass) > 0;
+            const hasAcceleration = acceleration !== '' && !isNaN(acceleration) && parseFloat(acceleration) > 0;
+            
+            const filledCount = [hasForce, hasMass, hasAcceleration].filter(Boolean).length;
+            
+            if (filledCount < 2) {
+                alert('Por favor, ingresa exactamente dos valores para calcular el tercero');
+                return;
+            }
+            
+            if (filledCount > 2) {
+                alert('Por favor, deja un campo vacío para calcular ese valor');
+                return;
+            }
+            
+            let result, calculation, explanation;
+            
+            if (!hasForce) {
+                // Calcular Fuerza
+                const f = parseFloat(mass) * parseFloat(acceleration);
+                result = `Fuerza = ${f.toFixed(2)} N`;
+                calculation = `F = m × a = ${mass} kg × ${acceleration} m/s² = ${f.toFixed(2)} N`;
+                explanation = `Se calculó la fuerza multiplicando la masa por la aceleración según F = m × a`;
+                document.getElementById('smart_force').value = f.toFixed(2);
+            } else if (!hasMass) {
+                // Calcular Masa
+                const m = parseFloat(force) / parseFloat(acceleration);
+                result = `Masa = ${m.toFixed(2)} kg`;
+                calculation = `m = F ÷ a = ${force} N ÷ ${acceleration} m/s² = ${m.toFixed(2)} kg`;
+                explanation = `Se calculó la masa dividiendo la fuerza entre la aceleración según m = F ÷ a`;
+                document.getElementById('smart_mass').value = m.toFixed(2);
+            } else if (!hasAcceleration) {
+                // Calcular Aceleración
+                const a = parseFloat(force) / parseFloat(mass);
+                result = `Aceleración = ${a.toFixed(2)} m/s²`;
+                calculation = `a = F ÷ m = ${force} N ÷ ${mass} kg = ${a.toFixed(2)} m/s²`;
+                explanation = `Se calculó la aceleración dividiendo la fuerza entre la masa según a = F ÷ m`;
+                document.getElementById('smart_acceleration').value = a.toFixed(2);
+            }
+            
+            document.getElementById('smart_calculation').innerHTML = `<strong>${result}</strong><br>${calculation}`;
+            document.getElementById('smart_explanation').textContent = explanation;
+            document.getElementById('smart_result').classList.remove('hidden');
+            
+            addToHistory(calculation);
+        }
+
+        function useExperimentData() {
+            if (experimentData.length === 0) {
+                alert('Primero ejecuta algunos experimentos para obtener datos');
+                return;
+            }
+            
+            // Usar el último dato del experimento
+            const lastData = experimentData[experimentData.length - 1];
+            document.getElementById('smart_force').value = lastData.force;
+            document.getElementById('smart_mass').value = lastData.mass;
+            document.getElementById('smart_acceleration').value = lastData.acceleration.toFixed(2);
+            
+            // Mostrar información
+            document.getElementById('smart_calculation').innerHTML = 
+                `<strong>Datos del ${lastData.experiment}</strong><br>F = ${lastData.force} N, m = ${lastData.mass} kg, a = ${lastData.acceleration.toFixed(2)} m/s²`;
+            document.getElementById('smart_explanation').textContent = 
+                `Se cargaron los datos del último experimento. Puedes modificar cualquier valor y recalcular.`;
+            document.getElementById('smart_result').classList.remove('hidden');
+        }
+
+        function clearCalculator() {
+            document.getElementById('smart_force').value = '';
+            document.getElementById('smart_mass').value = '';
+            document.getElementById('smart_acceleration').value = '';
+            document.getElementById('smart_result').classList.add('hidden');
+        }
+
+        function generateGraph() {
+            const graphType = document.getElementById('graph_type').value;
+            const ctx = document.getElementById('newtonChart').getContext('2d');
+            
+            if (chart) {
+                chart.destroy();
+            }
+            
+            let data, options;
+            
+            if (graphType === 'force_acc') {
+                const mass = parseFloat(document.getElementById('constant_mass').value);
+                const forces = [5, 10, 15, 20, 25, 30];
+                const accelerations = forces.map(f => f / mass);
+                
+                data = {
+                    labels: forces,
+                    datasets: [{
+                        label: `Aceleración (masa = ${mass} kg)`,
+                        data: accelerations,
+                        borderColor: 'rgb(249, 115, 22)',
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        tension: 0
+                    }]
+                };
+                
+                options = {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Fuerza vs Aceleración (Masa Constante)'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Fuerza (N)'
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Aceleración (m/s²)'
+                            }
+                        }
+                    }
+                };
+            } else {
+                const force = parseFloat(document.getElementById('constant_force').value);
+                const masses = [2, 4, 6, 8, 10, 12];
+                const accelerations = masses.map(m => force / m);
+                
+                data = {
+                    labels: masses,
+                    datasets: [{
+                        label: `Aceleración (fuerza = ${force} N)`,
+                        data: accelerations,
+                        borderColor: 'rgb(249, 115, 22)',
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        tension: 0.4
+                    }]
+                };
+                
+                options = {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Masa vs Aceleración (Fuerza Constante)'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Masa (kg)'
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Aceleración (m/s²)'
+                            }
+                        }
+                    }
+                };
+            }
+            
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: data,
+                options: options
+            });
+        }
+
+        function updateComparisonTable() {
+            const tbody = document.getElementById('comparison_table');
+            
+            if (experimentData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                            Ejecuta los experimentos para ver los datos de comparación aquí
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = experimentData.map(data => `
+                <tr class="hover:bg-gray-50">
+                    <td class="border border-gray-300 px-4 py-2">${data.experiment}</td>
+                    <td class="border border-gray-300 px-4 py-2">${data.object}</td>
+                    <td class="border border-gray-300 px-4 py-2">${data.mass}</td>
+                    <td class="border border-gray-300 px-4 py-2">${data.force}</td>
+                    <td class="border border-gray-300 px-4 py-2">${data.acceleration.toFixed(2)}</td>
+                    <td class="border border-gray-300 px-4 py-2">${(data.force).toFixed(2)} = ${data.mass} × ${data.acceleration.toFixed(2)} ✓</td>
+                </tr>
+            `).join('');
+        }
+
+        // Event listeners
+        document.getElementById('graph_type').addEventListener('change', function() {
+            const constantMassDiv = document.getElementById('constant_mass_div');
+            const constantForceDiv = document.getElementById('constant_force_div');
+            
+            if (this.value === 'force_acc') {
+                constantMassDiv.classList.remove('hidden');
+                constantForceDiv.classList.add('hidden');
+            } else {
+                constantMassDiv.classList.add('hidden');
+                constantForceDiv.classList.remove('hidden');
+            }
+        });
+
+        // Initialize - All sections are now visible
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a768ecef563b6df',t:'MTc2NDYzMzc3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
